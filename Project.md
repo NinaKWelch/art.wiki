@@ -16,4 +16,20 @@ npm install --save-dev husky lint-staged prettier
 npm install --save-dev eslint-config-prettier eslint-plugin-prettier
 ```
 
+4. [Install](https://create-react-app.dev/docs/adding-a-router) react-router-dom
 
+```
+npm install --save react-router-dom @types/react-router-dom
+```
+
+5. Install styled-components (optional)
+
+```
+npm install --save styled-components @types/styled-components
+```
+
+### To add:
+
+- [Storybook](https://create-react-app.dev/docs/developing-components-in-isolation)
+- Figma
+- [Source map explorer](https://create-react-app.dev/docs/analyzing-the-bundle-size)
