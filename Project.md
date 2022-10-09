@@ -33,3 +33,6 @@ npm install --save styled-components @types/styled-components
 - [Storybook](https://create-react-app.dev/docs/developing-components-in-isolation)
 - Figma
 - [Source map explorer](https://create-react-app.dev/docs/analyzing-the-bundle-size)
+- [Service Worker](https://create-react-app.dev/docs/making-a-progressive-web-app)
+- [Measuring Performance](https://create-react-app.dev/docs/measuring-performance)
+- [Pre-Rendering into Static HTML Files](https://create-react-app.dev/docs/pre-rendering-into-static-html-files) (check [this article](https://medium.com/superhighfives/an-almost-static-stack-6df0a2791319)
