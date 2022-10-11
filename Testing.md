@@ -22,7 +22,34 @@ Recommended test stack would be Jest + Enzyme/React Testing Library for unit/int
 
 ## Unit tests
 
-Unit test test a piece (e.g. component) in isolation.
+Unit tests test a piece (e.g. component) in isolation.
+
+### Jest
+
+Jest is a test runner, which gives you the ability to run tests with Jest from the command line. In addition, Jest offers you functions for test suites, test cases, and assertions.
+
+Jest offers you the describe-block as the test suite and the test-block (which also can be named `it` instead of `test`) is the test case. A test suite can have multiple test cases and a test case doesn't have to be in a test suite. What you put into the test cases are called **assertions** (e.g. expect in Jest) which either turn out to be successful (green) or erroneous (red). 
+
+```
+describe('true is truthy and false is falsy', () => {
+  test('true is truthy', () => {
+    expect(true).toBe(true);
+  });
+
+  test('false is falsy', () => {
+    expect(false).toBe(false);
+  });
+});
+```
+
+If you put this test suite and the test case with its assertions in a _test.js_ file, Jest will automatically pick it up for you when running `npm test`. When we run the test command, Jest's test runner matches all files with a _test.js_ suffix by default. You could configure this matching pattern and others things in a custom Jest configuration file.
+
+If you are using create-react-app, Jest (and React Testing Library) comes by default with the installation. If you are using a [custom React setup](https://www.robinwieruch.de/minimal-react-webpack-babel-setup/), you need to [install and set up Jest](https://www.robinwieruch.de/react-testing-jest/) (and React Testing Library) yourself.
+
+### React Testing Library
+
+React Testing Library, in contrast to Jest, is one of the testing libraries to test React components. Another popular one in this category is Enzyme. 
+
 
 ## Integration tests
 
@@ -36,3 +63,4 @@ E2E tests are testing your application in a browser environment.
 ## Links
 
 - https://www.robinwieruch.de/react-testing-tutorial/
+- https://www.robinwieruch.de/react-testing-library/
