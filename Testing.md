@@ -92,6 +92,39 @@ expect(screen.getByText(/Search/)).toBeInTheDocument();
 // The getByText function is only one of many types of search functions in React Testing Library
 ```
 
+While Text is often the common way to select elements with React Testing Library, another strong is Role with _getByRole_. The getByRole function is usually used to retrieve elements by [aria-label attributes](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-label_attribute). However, there are also [implicit roles on HTML elements](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles) -- like button for a button element. Thus you can select elements not only by visible text, but also by their accessibility role with React Testing Library.
+
+A neat feature of getByRole is that [it suggests roles if you provide a role that's not available](https://twitter.com/rwieruch/status/1260912349978013696). 
+
+```
+screen.getByRole('')
+```
+
+Response:
+
+```
+Unable to find an accessible element with the role ""
+
+Here are the accessible roles:
+
+document:
+
+Name "":
+<body />
+
+--------------------------------------------------
+textbox:
+
+Name "Search:":
+<input
+  id="search"
+  type="text"
+  value=""
+/>
+
+--------------------------------------------------
+```
+
 ## Integration tests
 
 Integration tests ensure that the piece (component) works in its context with other pieces (components).
