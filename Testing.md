@@ -113,16 +113,7 @@ Name "":
 <body />
 
 --------------------------------------------------
-textbox:
-
-Name "Search:":
-<input
-  id="search"
-  type="text"
-  value=""
-/>
-
---------------------------------------------------
+textbox...
 ```
 
 ## Integration tests
