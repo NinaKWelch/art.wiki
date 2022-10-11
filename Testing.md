@@ -67,10 +67,30 @@ describe('App', () => {
 });
 ```
 
-After running your test on the command line, you should see the HTML output of your App component. Whenever you write a test for a component with React Testing library, you can render the component first and then debug what's visible for RTL's renderer in the test. This way, you can write your test with more confidence.
+After running your test on the command line, you should see the HTML output of your App component. Always use RTL's debug function if you don't really know what's the rendered output of RTL's render function. After you know about the HTML structure, you can start to select elements with RTL's screen object's functions.
 
-React Testing Library doesn't care much about the actual components. What you see is the HTML structure as output (actual DOM nodes).
+The selected element can then be used for user interactions or assertions. Whereas a string argument is used for the exact match, a regular expression can be used for a partial match which is often more convenient:
 
+```
+// exact text: Search:
+
+// implicit assertion
+// because getByText would throw error
+// if element wouldn't be there
+screen.getByText('Missing text');
+
+// explicit assertion
+// recommended
+expect(screen.getByText('Search:')).toBeInTheDocument();
+
+// fails
+expect(screen.getByText('Search')).toBeInTheDocument();
+
+// succeeds
+expect(screen.getByText(/Search/)).toBeInTheDocument();
+
+// The getByText function is only one of many types of search functions in React Testing Library
+```
 
 ## Integration tests
 
