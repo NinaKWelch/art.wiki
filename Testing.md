@@ -116,6 +116,61 @@ Name "":
 textbox...
 ```
 
+So quite often it isn't necessary to assign **aria roles** to HTML elements explicitly for the sake of testing, because the DOM already has implicit roles attached to HTML elements. This is what makes _getByRole_ a strong contender to the _getByText_ search function from RTL.
+
+### Search Types
+
+There are other search types besides _getByText_ and _getByRole_ which are more element specific:
+
+- LabelText: getByLabelText: <label for="search" />
+- PlaceholderText: getByPlaceholderText: <input placeholder="Search" />
+- AltText: getByAltText: <img alt="profile" />
+- DisplayValue: getByDisplayValue: <input value="JavaScript" />
+
+And there is the last resort search type TestId with _getByTestId_ where one needs to assign **data-testid attributes** in the source code's HTML.
+
+### Search Variants
+
+In contrast to search types, there exist search variants as well. One of the search variants in React Testing Library is _getBy_ which is used for _getByText_ or _getByRole_. This is also the search variant which is used **by default** when testing React components.
+
+Two other search variants are queryBy and findBy; which both can get extended by the same search types that getBy has access to. For example, queryBy with all its search types:
+
+* queryByText
+* queryByRole
+* queryByLabelText
+* queryByPlaceholderText
+* queryByAltText
+* queryByDisplayValue
+
+And findBy with all its search types:
+
+* findByText
+* findByRole
+* findByLabelText
+* findByPlaceholderText
+* findByAltText
+* findByDisplayValue
+
+_getBy_ throws an error before we can make the assertion. In order to assert elements which aren't there, we can exchange getBy with queryBy
+
+```
+// fails
+expect(screen.getByText(/Searches for JavaScript/)).toBeNull();
+
+// succeeds
+expect(screen.queryByText(/Searches for JavaScript/)).toBeNull();
+```
+
+The _findBy_ search variant is used for asynchronous elements which will be there eventually.
+
+If we want to test the component over the stretch of its first render to its second render due to the resolved promise, we have to write an async test, because we have to wait for the promise to resolve asynchronously.
+
+```
+expect(screen.queryByText(/Signed in as/)).toBeNull();
+
+expect(await screen.findByText(/Signed in as/)).toBeInTheDocument();
+```
+
 ## Integration tests
 
 Integration tests ensure that the piece (component) works in its context with other pieces (components).
