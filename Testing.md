@@ -168,8 +168,18 @@ If we want to test the component over the stretch of its first render to its sec
 ```
 expect(screen.queryByText(/Signed in as/)).toBeNull();
 
+screen.debug();
+
 expect(await screen.findByText(/Signed in as/)).toBeInTheDocument();
+
+screen.debug();
 ```
+
+After its initial render, we assert that the "Signed in as" text is not there by using the queryBy instead of the getBy search variant. Then we await the new element to be found, and it will be found eventually when the promise resolves and the component re-renders again.
+
+***
+For any element that isn't there yet but will be there eventually, use _findBy_ over _getBy_ or _queryBy_. If you assert for a missing element, use _queryBy_. Otherwise default to _getBy_.
+***
 
 ## Integration tests
 
