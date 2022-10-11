@@ -218,6 +218,50 @@ Assertive functions happen on the right hand-side of your assertion. RTL extends
 
 ### Fire Event
 
+We can use RTL's _fireEvent_ function to simulate interactions of an end user.
+
+```
+import React from 'react';
+import { render, screen, fireEvent } from '@testing-library/react';
+
+import App from './App';
+
+describe('App', () => {
+  test('renders App component', () => {
+    render(<App />);
+
+    screen.debug();
+
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: 'JavaScript' },
+    });
+
+    screen.debug();
+  });
+});
+```
+
+The _fireEvent_ function takes an element (here the input field by _textbox_ role) and an event (here an event which has the value "JavaScript"). The debug function's output should show the HTML structure before and after the event; and you should see that the new value of the input field gets rendered appropriately.
+
+If your component is involved in an asynchronous task, we need to make sure that our components handles it. Often this can be done with RTL's act function, but this time we just need to wait for the user to resolve.
+
+```
+// wait for the user to resolve
+// needs only be used in our special case
+await screen.findByText(/Signed in as/);
+
+expect(screen.queryByText(/Searches for JavaScript/)).toBeNull();
+
+fireEvent.change(screen.getByRole('textbox'), {
+  target: { value: 'JavaScript' },
+});
+
+expect(screen.getByText(/Searches for JavaScript/)).toBeInTheDocument()
+```
+
+### User Event
+
+React Testing Library comes with an extended user event library which builds up on top of the fireEvent API.
 
 ## Integration tests
 
