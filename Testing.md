@@ -261,7 +261,32 @@ expect(screen.getByText(/Searches for JavaScript/)).toBeInTheDocument()
 
 ### User Event
 
-React Testing Library comes with an extended user event library which builds up on top of the fireEvent API.
+React Testing Library comes with an extended user event library which builds up on top of the fireEvent API. The _userEvent API_ mimics the actual browser behaviour more closely than the _fireEvent API_. For example, a `fireEvent.change()` triggers only a change event whereas `userEvent.type` triggers a change event, but also keyDown, keyPress, and keyUp events.
+
+```
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+import App from './App';
+
+describe('App', () => {
+  test('renders App component', async () => {
+    render(<App />);
+
+    // wait for the user to resolve
+    await screen.findByText(/Signed in as/);
+
+    expect(screen.queryByText(/Searches for JavaScript/)).toBeNull();
+
+    await userEvent.type(screen.getByRole('textbox'), 'JavaScript');
+
+    expect(
+      screen.getByText(/Searches for JavaScript/)
+    ).toBeInTheDocument();
+  });
+});
+```
 
 ## Integration tests
 
