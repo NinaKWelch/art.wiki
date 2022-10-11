@@ -15,8 +15,8 @@ Jest + Enzyme:
 
 As you can see, there are various ways to test React components:
 
-Mocha, Chai, Sinon + Enzyme: If you are coming from a Node.js environment.
-Jest + Enzyme/React Testing Library: If you want to test the more idiomatic way.
+* Mocha, Chai, Sinon + Enzyme: If you are coming from a Node.js environment.
+* Jest + Enzyme/React Testing Library: If you want to test the more idiomatic way.
 
 ## Unit tests
 
