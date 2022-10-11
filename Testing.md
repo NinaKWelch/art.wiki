@@ -181,6 +181,44 @@ After its initial render, we assert that the "Signed in as" text is not there by
 For any element that isn't there yet but will be there eventually, use _findBy_ over _getBy_ or _queryBy_. If you assert for a missing element, use _queryBy_. Otherwise default to _getBy_.
 ***
 
+All search variants can be extended with the All word:
+
+* getAllBy
+* queryAllBy
+* findAllBy
+
+All these return an array of elements and can be associated with the search types again.
+
+### Assertive Functions
+
+Assertive functions happen on the right hand-side of your assertion. RTL extends [Jest API](https://github.com/testing-library/jest-dom) with its own assertive functions like _toBeInTheDocument_.
+
+* toBeDisabled
+* toBeEnabled
+* toBeEmpty
+* toBeEmptyDOMElement
+* toBeInTheDocument
+* toBeInvalid
+* toBeRequired
+* toBeValid
+* toBeVisible
+* toContainElement
+* toContainHTML
+* toHaveAttribute
+* toHaveClass
+* toHaveFocus
+* toHaveFormValues
+* toHaveStyle
+* toHaveTextContent
+* toHaveValue
+* toHaveDisplayValue
+* toBeChecked
+* toBePartiallyChecked
+* toHaveDescription
+
+### Fire Event
+
+
 ## Integration tests
 
 Integration tests ensure that the piece (component) works in its context with other pieces (components).
