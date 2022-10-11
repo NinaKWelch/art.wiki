@@ -288,6 +288,12 @@ describe('App', () => {
 });
 ```
 
+Whenever possible, use _userEvent _over _fireEvent_ when using RTL (note: _userEvent_ may not include all the features of _fireEvent_).
+
+### Callback Handlers
+
+
+
 ## Integration tests
 
 Integration tests ensure that the piece (component) works in its context with other pieces (components).
