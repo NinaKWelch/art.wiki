@@ -46,9 +46,30 @@ If you put this test suite and the test case with its assertions in a _test.js_ 
 
 If you are using create-react-app, Jest (and React Testing Library) comes by default with the installation. If you are using a [custom React setup](https://www.robinwieruch.de/minimal-react-webpack-babel-setup/), you need to [install and set up Jest](https://www.robinwieruch.de/react-testing-jest/) (and React Testing Library) yourself.
 
-### React Testing Library
+### [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
 
 React Testing Library, in contrast to Jest, is one of the testing libraries to test React components. Another popular one in this category is Enzyme. 
+
+RTL's render function takes any JSX to render it. Afterward, you should have access to the React component in your test. To convince yourself that it's there, you can use RTL's debug function:
+
+```
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+
+import App from './App';
+
+describe('App', () => {
+  test('renders App component', () => {
+    render(<App />);
+
+    screen.debug();
+  });
+});
+```
+
+After running your test on the command line, you should see the HTML output of your App component. Whenever you write a test for a component with React Testing library, you can render the component first and then debug what's visible for RTL's renderer in the test. This way, you can write your test with more confidence.
+
+React Testing Library doesn't care much about the actual components. What you see is the HTML structure as output (actual DOM nodes).
 
 
 ## Integration tests
