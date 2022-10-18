@@ -122,10 +122,10 @@ So quite often it isn't necessary to assign **aria roles** to HTML elements expl
 
 There are other search types besides _getByText_ and _getByRole_ which are more element specific:
 
-- LabelText: getByLabelText: <label for="search" />
-- PlaceholderText: getByPlaceholderText: <input placeholder="Search" />
-- AltText: getByAltText: <img alt="profile" />
-- DisplayValue: getByDisplayValue: <input value="JavaScript" />
+- LabelText: getByLabelText: `<label for="search" />`
+- PlaceholderText: getByPlaceholderText: `<input placeholder="Search" />`
+- AltText: getByAltText: `<img alt="profile" />`
+- DisplayValue: getByDisplayValue: `<input value="JavaScript" />`
 
 And there is the last resort search type TestId with _getByTestId_ where one needs to assign **data-testid attributes** in the source code's HTML.
 
