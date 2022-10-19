@@ -308,3 +308,6 @@ E2E tests are testing your application in a browser environment.
 - https://www.robinwieruch.de/react-testing-tutorial/
 - https://www.robinwieruch.de/react-testing-library/
 - https://fullstackopen.com/en/part5/testing_react_apps
+
+## Dependencies
+- https://testing-library.com/
