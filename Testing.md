@@ -193,28 +193,32 @@ All these return an array of elements and can be associated with the search type
 
 Assertive functions happen on the right hand-side of your assertion. RTL extends [Jest API](https://github.com/testing-library/jest-dom) with its own assertive functions like _toBeInTheDocument_.
 
-* toBeDisabled
-* toBeEnabled
-* toBeEmpty
-* toBeEmptyDOMElement
-* toBeInTheDocument
-* toBeInvalid
-* toBeRequired
-* toBeValid
-* toBeVisible
-* toContainElement
-* toContainHTML
-* toHaveAttribute
-* toHaveClass
-* toHaveFocus
-* toHaveFormValues
-* toHaveStyle
-* toHaveTextContent
-* toHaveValue
-* toHaveDisplayValue
-* toBeChecked
-* toBePartiallyChecked
-* toHaveDescription
+* [toBeDisabled](https://github.com/testing-library/jest-dom#tobedisabled)
+* [toBeEnabled](https://github.com/testing-library/jest-dom#tobeenabled)
+* [toBeEmptyDOMElement](https://github.com/testing-library/jest-dom#tobeemptydomelement)
+* [toBeInTheDocument](https://github.com/testing-library/jest-dom#tobeinthedocument)
+* [toBeInvalid](https://github.com/testing-library/jest-dom#tobeinvalid)
+* [toBeRequired](https://github.com/testing-library/jest-dom#toberequired)
+* [toBeValid](https://github.com/testing-library/jest-dom#tobevalid)
+* [toBeVisible](https://github.com/testing-library/jest-dom#tobevisible)
+* [toContainElement](https://github.com/testing-library/jest-dom#tocontainelement)
+* [toContainHTML](https://github.com/testing-library/jest-dom#tocontainhtml)
+* [toHaveAccessibleDescription](https://github.com/testing-library/jest-dom#tohaveaccessibledescription)
+* [toHaveAccessibleName](https://github.com/testing-library/jest-dom#tohaveaccessiblenamen)
+* [toHaveAttribute](https://github.com/testing-library/jest-dom#tohaveattribute)
+* [toHaveClass](https://github.com/testing-library/jest-dom#tohaveclass)
+* [toHaveFocus](https://github.com/testing-library/jest-dom#tohavefocus)
+* [toHaveFormValues](https://github.com/testing-library/jest-dom#tohaveformvalues)
+* [toHaveStyle](https://github.com/testing-library/jest-dom#tohavestyle)
+* [toHaveTextContent](https://github.com/testing-library/jest-dom#tohavetextcontent)
+* [toHaveValue](https://github.com/testing-library/jest-dom#tohavevalue)
+* [toHaveDisplayValue](https://github.com/testing-library/jest-dom#tohavedisplayvalue)
+* [toBeChecked](https://github.com/testing-library/jest-dom#tobechecked)
+* [toBePartiallyChecked](https://github.com/testing-library/jest-dom#tobepartiallychecked)
+* [toHaveErrorMessage](https://github.com/testing-library/jest-dom#tohaveerrormessage)
+* toBeEmpty is deprecated, use toBeEmptyDOMElement instead
+* toBeInTheDOM is deprecated, use toBeInTheDocument or toContainElement instead
+* toHaveDescription is deprecated, use toHaveAccessibleDescription instead
 
 ### Fire Event
 
